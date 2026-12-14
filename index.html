@@ -2,187 +2,32 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/site.css">
+    <script defer src="./assets/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6efdf">
+    <meta name="theme-color" content="#f5f8fc">
     <title>AlephBetical</title>
-    <link rel="icon" href="assets/bookplate.svg" type="image/svg+xml">
-    <style>
-        @font-face {
-            font-family: "Instrument Serif";
-            src: url("assets/fonts/instrument-serif.woff2") format("woff2");
-            font-weight: 400;
-            font-style: normal;
-            font-display: swap;
-        }
 
-        @font-face {
-            font-family: "Instrument Serif";
-            src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2");
-            font-weight: 400;
-            font-style: italic;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: "DM Sans";
-            src: url("assets/fonts/dm-sans.woff2") format("woff2");
-            font-weight: 100 1000;
-            font-display: swap;
-        }
-
-        :root {
-            --paper: #f6efdf;
-            --ink: #293329;
-            --accent: #904f33;
-            --rule: rgb(65 66 48 / 29%);
-            --inset: clamp(0.625rem, 1.4vw, 1.5rem);
-            color-scheme: light;
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            padding: var(--inset);
-            background: var(--paper);
-            color: var(--ink);
-            font-family: "DM Sans", Arial, sans-serif;
-        }
-
-        main {
-            position: relative;
-            isolation: isolate;
-            display: grid;
-            align-content: center;
-            min-height: calc(100vh - 2 * var(--inset));
-            min-height: calc(100svh - 2 * var(--inset));
-            padding: clamp(3rem, 8vh, 7rem) clamp(1.25rem, 7.3vw, 9rem);
-        }
-
-        /* The illustration stays at landscape scale as the directory grows. */
-        main::before {
-            content: "";
-            position: fixed;
-            z-index: -1;
-            inset: 0;
-            pointer-events: none;
-            background:
-                linear-gradient(90deg, rgb(248 244 232 / 70%), rgb(248 244 232 / 45%) 29%, transparent 65%),
-                url("output/imagegen/jerusalem.webp") center / cover no-repeat;
-        }
-
-        main::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            border: 1px solid rgb(83 77 52 / 32%);
-        }
-
-        header img {
-            display: block;
-            width: 2.45rem;
-            height: auto;
-        }
-
-        h1 {
-            margin: 1.1rem 0 2.5rem -0.025em;
-            font: 400 clamp(4.5rem, 8.8vw, 9.3rem) / 1.02 "Instrument Serif", Georgia, serif;
-            letter-spacing: -0.045em;
-        }
-
-        h1 i { font-weight: inherit; }
-
-        nav { width: min(100%, clamp(19rem, 30vw, 27rem)); }
-
-        ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            border-top: 1px solid var(--rule);
-        }
-
-        li { border-bottom: 1px solid var(--rule); }
-
-        nav a {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1.25rem;
-            min-height: 3.95rem;
-            padding: 0.9rem 0.35rem 0.9rem 0.12rem;
-            color: inherit;
-            font-size: 1.16rem;
-            font-weight: 460;
-            line-height: 1.4;
-            overflow-wrap: anywhere;
-            text-decoration: none;
-            transition: color 160ms ease, background-color 160ms ease;
-        }
-
-        nav a::after {
-            content: "";
-            flex: 0 0 1.1rem;
-            height: 1.1rem;
-            color: #62694f;
-            background-color: currentColor;
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 16 15.5 4.5M5.5 4.5h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
-            transition: transform 160ms ease;
-        }
-
-        nav a:is(:hover, :focus-visible) {
-            color: var(--accent);
-            background-color: rgb(255 253 245 / 35%);
-        }
-
-        nav a:is(:hover, :focus-visible)::after {
-            color: inherit;
-            transform: translate(2px, -2px);
-        }
-
-        nav a:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 3px;
-        }
-
-        @media (max-width: 46rem) and (orientation: portrait) {
-            main {
-                align-content: start;
-                padding: clamp(2.25rem, 7svh, 4.5rem) clamp(1.15rem, 6.5vw, 3rem)
-                         clamp(13rem, 36svh, 23rem);
-            }
-
-            main::before {
-                position: absolute;
-                inset: auto 0 0;
-                height: clamp(14rem, 41svh, 29rem);
-                background: url("output/imagegen/jerusalem-small.webp") 80% 76% / cover no-repeat;
-                mask-image: linear-gradient(to bottom, transparent, black 40%);
-            }
-
-            header img { width: 2.1rem; }
-            h1 { font-size: clamp(3.75rem, 16vw, 6.5rem); margin-block: 1rem 1.75rem; }
-            nav { width: min(100%, 26rem); }
-            nav a { min-height: 3.45rem; font-size: 1.06rem; }
-        }
-
-        @media (max-height: 30rem) and (orientation: landscape) {
-            main { padding-block: 1rem; }
-            header img { display: none; }
-            h1 { font-size: clamp(3.5rem, 8vw, 6rem); margin-block: 0 1rem; }
-            nav a { min-height: 2.9rem; padding-block: 0.5rem; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            nav a, nav a::after { transition: none; }
-        }
-    </style>
+    <link rel="stylesheet" href="./launcher.css">
 </head>
 <body>
-    <main>
-        <header>
-            <h1>Aleph<i>Betical</i></h1>
-        </header>
+  <header class="site-header" lang="en" dir="ltr">
+    <div class="site-header__inner">
+      <a class="brand" href="./" aria-label="Alephbetical home"><img src="./assets/favicon.svg" alt="" width="32" height="32"><strong>Alephbetical</strong></a>
+      <nav class="site-nav" aria-label="Alephbetical sites">
+        <a href="https://flashcards.alephbetical.com/">Flashcards</a>
+        <a href="https://verbs.alephbetical.com/">Verbs</a>
+        <a href="https://phrases.alephbetical.com/">Phrases</a>
+        <a href="https://stories.alephbetical.com/">Stories</a>
+      </nav>
+      <div class="site-tools">
+        <button class="site-tool" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false"><span aria-hidden="true">◐</span> Theme</button>
+      </div>
+    </div>
+  </header>
+    <main class="directory">
+        <h1>AlephBetical</h1>
         <nav aria-label="Hebrew learning tools">
             <ul>
                 <li><a href="https://flashcards.alephbetical.com">Flashcards</a></li>
