@@ -1,126 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6efdf">
     <title>AlephBetical</title>
+    <link rel="icon" href="assets/bookplate.svg" type="image/svg+xml">
+    <!-- Backdrop generated with gpt-image-2. Image prompt:
+         An antique travel lithograph looking toward old Jerusalem across terraced limestone hills.
+         A single stately olive tree anchors the far right foreground, framing a sunlit skyline of
+         small domes, stone walls and cypresses in the middle distance. Restrained sage greens,
+         pale ochre, dusty blue hills, fine warm umber etched linework on ivory paper. Let the
+         landscape dissolve into almost unprinted paper across the left two-fifths, leaving
+         generous space for type. Quiet luminous sky. Full bleed, no text, borders or signature.
+    -->
     <style>
-        /* Root variables for consistency with the other page */
+        @font-face {
+            font-family: "Instrument Serif";
+            src: url("assets/fonts/instrument-serif.woff2") format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Instrument Serif";
+            src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2");
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "DM Sans";
+            src: url("assets/fonts/dm-sans.woff2") format("woff2");
+            font-weight: 100 1000;
+            font-display: swap;
+        }
+
         :root {
-            --font-family: 'Varela Round', Arial, sans-serif;
-            --background-color: #F0F1F4;
-            --background-image: linear-gradient(to bottom, #F0F1F4, #e0e0e0);
-            --text-color: #333;
-            --primary-color: #364991;
-            --accent-color: #ff6600;
-            --container-bg: #fff;
-            --container-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-            --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            --button-bg: #e7e7e7;
-            --button-border: #bbb;
-            --button-text-color: #333;
+            --paper: #f6efdf;
+            --ink: #293329;
+            --accent: #904f33;
+            --rule: rgb(65 66 48 / 29%);
+            --inset: clamp(0.625rem, 1.4vw, 1.5rem);
+            color-scheme: light;
         }
 
-        /* Dark mode adjustments */
-        body.dark-mode {
-            --background-color: #121212;
-            --background-image: none;
-            --text-color: #e0e0e0;
-            --container-bg: rgba(30, 30, 30, 0.9);
-            --container-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-            --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-            --button-bg: #444;
-            --button-border: #555;
-            --button-text-color: #e0e0e0;
-            --primary-color: #8fb0d6; /* Adjusted for dark mode readability */
-            --accent-color: #8fb0d6;
-        }
+        * { box-sizing: border-box; }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        /* Base styling for the entire page */
         body {
-            font-family: var(--font-family);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background-color: var(--background-color);
-            background-image: var(--background-image);
-            color: var(--text-color);
-            padding: 20px;
-            transition: background-color 0.3s ease, color 0.3s ease;
+            margin: 0;
+            padding: var(--inset);
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "DM Sans", Arial, sans-serif;
         }
 
-        /* Styling for the main title */
+        main {
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            align-content: center;
+            min-height: calc(100vh - 2 * var(--inset));
+            min-height: calc(100svh - 2 * var(--inset));
+            padding: clamp(3rem, 8vh, 7rem) clamp(1.25rem, 7.3vw, 9rem);
+        }
+
+        /* The illustration stays at landscape scale as the directory grows. */
+        main::before {
+            content: "";
+            position: fixed;
+            z-index: -1;
+            inset: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(90deg, rgb(248 244 232 / 70%), rgb(248 244 232 / 45%) 29%, transparent 65%),
+                url("output/imagegen/jerusalem.webp") center / cover no-repeat;
+        }
+
+        main::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            border: 1px solid rgb(83 77 52 / 32%);
+        }
+
+        header img {
+            display: block;
+            width: 2.45rem;
+            height: auto;
+        }
+
         h1 {
-            font-family: var(--font-family);
-            color: var(--primary-color);
-            font-size: 2.5em;
-            font-weight: 600;
-            text-align: center;
-            margin-bottom: 40px;
-            text-shadow: 2px 2px 6px rgba(54, 73, 145, 0.2); /* Subtle shadow for depth */
-            transition: color 0.3s ease;
+            margin: 1.1rem 0 2.5rem -0.025em;
+            font: 400 clamp(4.5rem, 8.8vw, 9.3rem) / 1.02 "Instrument Serif", Georgia, serif;
+            letter-spacing: -0.045em;
         }
 
-        /* Button-like links */
-        a {
-            display: inline-block;
-            margin: 15px;
-            padding: 15px 35px;
-            color: var(--button-text-color);
-            background-color: var(--button-bg);
+        h1 i { font-weight: inherit; }
+
+        nav { width: min(100%, clamp(19rem, 30vw, 27rem)); }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-top: 1px solid var(--rule);
+        }
+
+        li { border-bottom: 1px solid var(--rule); }
+
+        nav a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+            min-height: 3.95rem;
+            padding: 0.9rem 0.35rem 0.9rem 0.12rem;
+            color: inherit;
+            font-size: 1.16rem;
+            font-weight: 460;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
             text-decoration: none;
-            border: 1px solid var(--button-border);
-            border-radius: 8px; /* Consistent with the other page */
-            font-size: 1.2em;
-            font-weight: 500;
-            text-align: center;
-            box-shadow: var(--box-shadow);
-            transition: all 0.3s ease; /* Smooth transitions */
+            transition: color 160ms ease, background-color 160ms ease;
         }
 
-        /* Hover effect for links */
-        a:hover {
-            background-color: var(--primary-color);
-            color: #fff;
-            border-color: var(--primary-color);
-            transform: translateY(-2px); /* Slight lift effect */
-            box-shadow: 0 4px 10px rgba(54, 73, 145, 0.3); /* Enhanced shadow */
+        nav a::after {
+            content: "";
+            flex: 0 0 1.1rem;
+            height: 1.1rem;
+            color: #62694f;
+            background-color: currentColor;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 16 15.5 4.5M5.5 4.5h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
+            transition: transform 160ms ease;
         }
 
-        body.dark-mode a:hover {
-            background-color: var(--accent-color);
-            border-color: var(--accent-color);
-            box-shadow: 0 4px 10px rgba(143, 176, 214, 0.3);
+        nav a:is(:hover, :focus-visible) {
+            color: var(--accent);
+            background-color: rgb(255 253 245 / 35%);
         }
 
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 1.8em;
-                margin-bottom: 30px;
+        nav a:is(:hover, :focus-visible)::after {
+            color: inherit;
+            transform: translate(2px, -2px);
+        }
+
+        nav a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 46rem) and (orientation: portrait) {
+            main {
+                align-content: start;
+                padding: clamp(2.25rem, 7svh, 4.5rem) clamp(1.15rem, 6.5vw, 3rem)
+                         clamp(13rem, 36svh, 23rem);
             }
 
-            a {
-                padding: 12px 25px;
-                font-size: 1em;
-                margin: 10px;
+            main::before {
+                position: absolute;
+                inset: auto 0 0;
+                height: clamp(14rem, 41svh, 29rem);
+                background: url("output/imagegen/jerusalem-small.webp") 80% 76% / cover no-repeat;
+                mask-image: linear-gradient(to bottom, transparent, black 40%);
             }
+
+            header img { width: 2.1rem; }
+            h1 { font-size: clamp(3.75rem, 16vw, 6.5rem); margin-block: 1rem 1.75rem; }
+            nav { width: min(100%, 26rem); }
+            nav a { min-height: 3.45rem; font-size: 1.06rem; }
+        }
+
+        @media (max-height: 30rem) and (orientation: landscape) {
+            main { padding-block: 1rem; }
+            header img { display: none; }
+            h1 { font-size: clamp(3.5rem, 8vw, 6rem); margin-block: 0 1rem; }
+            nav a { min-height: 2.9rem; padding-block: 0.5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            nav a, nav a::after { transition: none; }
         }
     </style>
 </head>
 <body>
-    <h1>AlephBetical</h1>
-    <a href="https://flashcards.alephbetical.com">Flashcards</a>
-    <a href="https://verbs.alephbetical.com">Verb Conjugation</a>
-    <a href="https://phrases.alephbetical.com">Practice Phrases</a>
-    <a href="https://stories.alephbetical.com">Stories</a>
+    <main>
+        <header>
+            <img src="assets/bookplate.svg" alt="" width="44" height="48">
+            <h1>Aleph<i>Betical</i></h1>
+        </header>
+        <nav aria-label="Hebrew learning tools">
+            <ul>
+                <li><a href="https://flashcards.alephbetical.com">Flashcards</a></li>
+                <li><a href="https://verbs.alephbetical.com">Verb Conjugation</a></li>
+                <li><a href="https://phrases.alephbetical.com">Practice Phrases</a></li>
+                <li><a href="https://stories.alephbetical.com">Stories</a></li>
+            </ul>
+        </nav>
+    </main>
 </body>
 </html>
