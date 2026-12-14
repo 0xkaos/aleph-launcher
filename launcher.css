@@ -1,11 +1,18 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--sans-font); }
+#theme-toggle {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-top));
+  inset-inline-end: max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-right));
+  min-height: 44px;
+}
 .directory {
   position: relative;
   isolation: isolate;
   display: grid;
   align-content: center;
-  min-height: calc(100svh - 68px);
+  min-height: 100svh;
   padding: clamp(40px, 8vh, 100px) max(calc((100vw - 1180px) / 2), 6vw);
 }
 .directory::before {
@@ -26,8 +33,8 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 va
 .directory a { display: flex; align-items: center; justify-content: space-between; min-height: 3.7rem; padding: .65rem .3rem; color: var(--ink); font-size: 1.15rem; text-decoration: none; }
 .directory a::after { content: ""; width: .48rem; height: .48rem; margin-inline: .6rem; border-top: 1.5px solid var(--primary); border-right: 1.5px solid var(--primary); transform: rotate(45deg); }
 .directory a:hover { color: var(--primary); background: var(--primary-soft); }
-.directory a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+#theme-toggle:focus-visible, .directory a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 620px) {
-  .directory { min-height: calc(100svh - 90px); align-content: start; padding: 10vw 6vw clamp(12rem, 32svh, 22rem); }
+  .directory { align-content: start; padding: calc(5.5rem + env(safe-area-inset-top)) 6vw clamp(12rem, 32svh, 22rem); }
   .directory::before { inset: auto 0 0; height: 40%; background-image: url("output/imagegen/jerusalem-small.webp"); background-position: 80% 65%; mask-image: linear-gradient(to bottom, transparent, black 60%); }
 }
